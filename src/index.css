@@ -24,6 +24,8 @@
   --title-color: var(--color-shades-700);
   --btn-color: var(--color-shades-900);
   --btn-bg-color: var(--color-shades-500);
+  --btn-bg-danger-color: var(--color-shades-200);
+  --btn-danger-color: #de2121;
 }
 
 html,

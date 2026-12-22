@@ -1,3 +1,8 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
 .hint {
   opacity: 0.8;
   font-size: 0.9em;
@@ -12,9 +17,23 @@
     0.95rem/1.4 ui-monospace,
     monospace;
   resize: vertical;
+  flex-grow: 1;
 }
 
 .error {
   color: var(--bad);
   margin: 8px 0 0;
+}
+
+.commands {
+  padding: var(--items-space);
+  text-align: right;
+}
+
+.deleteBtn {
+  background-color: var(--btn-bg-danger-color);
+  border-color: var(--btn-bg-danger-color);
+  border: none;
+  color: var(--btn-danger-color);
+  cursor: pointer;
 }

@@ -31,6 +31,12 @@ export default function EditorPage() {
     .filter((s) => s !== wordSet)
     .map((s) => s.name);
 
+  function onDelete() {
+    if (confirm("Delete the words set?")) {
+      setWordSets((wordSets) => wordSets.filter((ws) => ws.id !== setId));
+      navigate(wordSet ? "../.." : "..");
+    }
+  }
   function onSave() {
     try {
       let newWordSet = WordSet.parse(text, texts.parser);
@@ -60,7 +66,7 @@ export default function EditorPage() {
   return (
     <>
       <AppHeader onBack={() => navigate("..")} onSave={onSave} />
-      <section className="page">
+      <section className={classes.page}>
         <h2>{title}</h2>
         <p className={classes.hint}>
           <RichText text={texts.editor.hint} />
@@ -77,9 +83,13 @@ export default function EditorPage() {
           spellCheck={false}
           autoFocus
         />
-
         {error && <p className={classes.error}>{error}</p>}
-      </section>{" "}
+        <div class={classes.commands}>
+          <button className={classes.deleteBtn} onClick={onDelete}>
+            Delete
+          </button>
+        </div>
+      </section>
     </>
   );
 }
