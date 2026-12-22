@@ -1,11 +1,11 @@
-import { WordSet } from './model/WordSet.js';
-import { articlesOf } from './articles.js';
-import { en } from './i18n/en.js';
+import { WordSet } from "./model/WordSet.js";
+import { articlesOf } from "./articles.js";
+import { en } from "./i18n/en.js";
 
-const LEGACY_WORDS_KEY = 'de-artikel.words';
+const LEGACY_WORDS_KEY = "de-artikel.words";
 
 // Initial word sets: the bundled sample, plus the old flat word list (if any) as "Default" in the UI language.
-export function initialSets(texts = en) {
+export function initialWordSets(texts = en) {
   const sets = [setFromWordSet(WordSet.loadSample())];
 
   let legacyWords = [];
@@ -16,7 +16,13 @@ export function initialSets(texts = en) {
   }
   if (legacyWords.length > 0) {
     const articles = [...new Set(legacyWords.map((w) => w.article))];
-    sets.push(createSet(texts.app.defaultSetName, articles, legacyWords.map((w) => ({ learned: false, ...w }))));
+    sets.push(
+      createWordSet(
+        texts.app.defaultSetName,
+        articles,
+        legacyWords.map((w) => ({ learned: false, ...w })),
+      ),
+    );
   }
   return sets;
 }
@@ -26,26 +32,36 @@ export function initialSets(texts = en) {
  * When `previous` is given (editing an existing set), the set keeps its id and
  * words that are still present keep their progress.
  */
-export function setFromWordSet(wordSet, previous) {
-  const previousWords = new Map(previous?.words.map((w) => [`${w.article} ${w.noun}`, w]));
-  const words = wordSet.words.map((w) => {
-    const old = previousWords.get(`${w.article} ${w.noun}`);
-    return old ? { ...w, ...old } : { ...w, id: crypto.randomUUID() };
+export function setFromWordSet(wordSet, previousWordSet) {
+  const previousWords = new Map(
+    previousWordSet?.words.map((word) => [
+      `${word.article} ${word.noun}`,
+      word,
+    ]),
+  );
+  const words = wordSet.words.map((word) => {
+    const old = previousWords.get(`${word.article} ${word.noun}`);
+    return old ? { ...word, ...old } : { ...word, id: crypto.randomUUID() };
   });
-  return previous
-    ? { ...previous, name: wordSet.id, articles: wordSet.articles, words }
-    : createSet(wordSet.id, wordSet.articles, words);
+  return previousWordSet
+    ? {
+        ...previousWordSet,
+        name: wordSet.id,
+        articles: wordSet.articles,
+        words,
+      }
+    : createWordSet(wordSet.id, wordSet.articles, words);
 }
 
 // Plain-text form of a stored set, in the same format WordSet.parse reads.
-export function setToText(set) {
+export function wordSetToText(wordSet) {
   return [
-    `meta:id:${set.name}`,
-    `meta:a:${articlesOf(set).join(' ')}`,
-    ...set.words.map((w) => `${w.article} ${w.noun}`),
-  ].join('\n');
+    `meta:id:${wordSet.name}`,
+    `meta:a:${articlesOf(wordSet).join(" ")}`,
+    ...wordSet.words.map((word) => `${word.article} ${word.noun}`),
+  ].join("\n");
 }
 
-function createSet(name, articles, words = []) {
+function createWordSet(name, articles, words = []) {
   return { id: crypto.randomUUID(), name, articles, words };
 }

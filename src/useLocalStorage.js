@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 // useState that is persisted to localStorage under `key`.
 export function useLocalStorage(key, initialValue) {
   const [value, setValue] = useState(() => {
     try {
       const stored = localStorage.getItem(key);
-      if (stored !== null) return JSON.parse(stored);
+      if (stored !== null) {
+        return JSON.parse(stored);
+      }
     } catch {
       // fall through to the initial value
     }

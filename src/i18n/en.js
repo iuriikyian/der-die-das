@@ -5,7 +5,7 @@
  */
 export const en = {
   app: {
-    title: "Artikel-Coach",
+    title: "Der-Die-Das",
     noSets: 'No word sets. Click "Edit sets" to create one.',
     defaultSetName: "Default",
   },

@@ -1,0 +1,25 @@
+import { createBrowserRouter } from "react-router-dom";
+import PracticePage from "./pages/PracticePage";
+import MainLayout from "./layouts/MainLayout";
+import SettingsPage from "./pages/SettingsPage";
+import EditorPage from "./pages/EditorPage";
+import WordSetsListPage from "./pages/WordSetsListPage";
+
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <MainLayout />,
+    children: [
+      { index: true, element: <WordSetsListPage /> },
+      { path: "settings", element: <SettingsPage /> },
+      { path: "new", element: <EditorPage /> },
+      {
+        path: ":setId",
+        children: [
+          { index: true, element: <PracticePage /> },
+          { path: "edit", element: <EditorPage /> },
+        ],
+      },
+    ],
+  },
+]);

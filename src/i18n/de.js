@@ -1,7 +1,7 @@
 /** German UI texts; same keys as en.js. */
 export const de = {
   app: {
-    title: "Artikel-Coach",
+    title: "Der-Die-Das",
     noSets:
       "Keine Wortsets. Klicke auf „Wortsets bearbeiten“, um eines anzulegen.",
     defaultSetName: "Standard",

@@ -1,0 +1,39 @@
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.setting + .setting {
+  margin-top: 2px;
+}
+
+/* Same width for every value field; border-box so select and input match */
+.setting input,
+.setting select {
+  box-sizing: border-box;
+  width: 8em;
+}
+
+/* About block at the bottom of the settings page */
+.about .title {
+  margin: 24px 0 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+.about {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 0;
+}
+
+.about dt {
+  opacity: 0.7;
+}
+
+.about dd {
+  margin: 0;
+}

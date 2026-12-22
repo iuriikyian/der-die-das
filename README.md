@@ -1,4 +1,4 @@
-# Artikel-Coach
+# Der-Die-Das
 
 German articles training web tool. Intended to train memorization of words articles.
 

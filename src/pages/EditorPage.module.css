@@ -1,0 +1,20 @@
+.hint {
+  opacity: 0.8;
+  font-size: 0.9em;
+}
+
+.wordsetText {
+  width: 100%;
+  min-height: 260px;
+  box-sizing: border-box;
+  padding: 10px;
+  font:
+    0.95rem/1.4 ui-monospace,
+    monospace;
+  resize: vertical;
+}
+
+.error {
+  color: var(--bad);
+  margin: 8px 0 0;
+}

@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
-import { articleColor } from '../articles.js';
-import { applyGuess, isLearned, resetWord } from '../model/learning.js';
-import { useTexts } from '../i18n/index.js';
-import RichText from './RichText.jsx';
+import { useEffect, useState } from "react";
+import { articleColor } from "../articles.js";
+import { applyGuess, isLearned, resetWord } from "../model/learning.js";
+import { useTexts } from "../i18n/index.js";
+import RichText from "./RichText.jsx";
+
+import classes from "./Practice.module.css";
 
 // Random unlearned word, avoiding the previous one when there's another choice.
 function pickWord(words, requiredStreak, previousId) {
@@ -12,9 +14,16 @@ function pickWord(words, requiredStreak, previousId) {
   return candidates[Math.floor(Math.random() * candidates.length)]?.id ?? null;
 }
 
-export default function Practice({ words, articles, requiredStreak, onChange }) {
+export default function Practice({
+  words,
+  articles,
+  requiredStreak,
+  onChange,
+}) {
   const texts = useTexts();
-  const [currentId, setCurrentId] = useState(() => pickWord(words, requiredStreak));
+  const [currentId, setCurrentId] = useState(() =>
+    pickWord(words, requiredStreak),
+  );
   const [answer, setAnswer] = useState(null);
 
   const current = words.find((w) => w.id === currentId);
@@ -26,9 +35,15 @@ export default function Practice({ words, articles, requiredStreak, onChange }) 
   }
 
   function choose(article) {
-    if (!current || answer) return;
+    if (!current || answer) {
+      return;
+    }
     setAnswer(article);
-    onChange(words.map((w) => (w.id === current.id ? applyGuess(w, article) : w)));
+    onChange(
+      words.map((word) =>
+        word.id === current.id ? applyGuess(word, article) : word,
+      ),
+    );
   }
 
   // Correct answers move on automatically; wrong ones wait for "Next".
@@ -40,7 +55,8 @@ export default function Practice({ words, articles, requiredStreak, onChange }) 
 
   // Words were added while nothing was left to practice.
   useEffect(() => {
-    if (!current && words.some((w) => !isLearned(w, requiredStreak))) setCurrentId(pickWord(words, requiredStreak));
+    if (!current && words.some((w) => !isLearned(w, requiredStreak)))
+      setCurrentId(pickWord(words, requiredStreak));
   }, [current, words, requiredStreak]);
 
   function resetProgress() {
@@ -51,28 +67,42 @@ export default function Practice({ words, articles, requiredStreak, onChange }) 
 
   return (
     <>
-      <section className="card-area">
+      <section className={classes.cardArea}>
         {words.length === 0 ? (
-          <div className="card">
-            <p className="empty">{texts.practice.noWords}</p>
+          <div className={classes.card}>
+            <p className={classes.empty}>{texts.practice.noWords}</p>
           </div>
         ) : !current ? (
-          <div className="card">
-            <p className="card-word">{texts.practice.allLearnedIcon}</p>
+          <div className={classes.card}>
+            <p className={classes.cardWord}>{texts.practice.allLearnedIcon}</p>
             <p>{texts.practice.allLearned}</p>
             <button onClick={resetProgress}>{texts.practice.startOver}</button>
           </div>
         ) : (
-          <div className={`card ${answer ? (isCorrect ? 'correct' : 'wrong') : ''}`}>
-            <p className="card-word">
-              {answer && <span className={`article ${articleColor(articles, current.article)}`}>{current.article} </span>}
+          <div
+            className={`${classes.card} ${answer ? (isCorrect ? classes.correct : classes.wrong) : ""}`}
+          >
+            <p className={classes.cardWord}>
+              {answer && (
+                <span
+                  className={`article ${articleColor(articles, current.article)}`}
+                >
+                  {current.article}{" "}
+                </span>
+              )}
               {current.noun}
             </p>
             <Streak value={current.streak ?? 0} required={requiredStreak} />
             {answer && !isCorrect && (
               <>
                 <p>
-                  <RichText text={texts.practice.wrongAnswer(answer, current.article, current.noun)} />
+                  <RichText
+                    text={texts.practice.wrongAnswer(
+                      answer,
+                      current.article,
+                      current.noun,
+                    )}
+                  />
                 </p>
                 <button onClick={next}>{texts.practice.next}</button>
               </>
@@ -81,11 +111,11 @@ export default function Practice({ words, articles, requiredStreak, onChange }) 
         )}
       </section>
 
-      <footer className="footer">
+      <footer className={classes.footer}>
         {articles.map((a) => (
           <button
             key={a}
-            className={`article-btn ${articleColor(articles, a)}`}
+            className={`${classes.articleBtn} ${classes[articleColor(articles, a)]}`}
             onClick={() => choose(a)}
             disabled={!current || answer !== null}
           >
@@ -101,9 +131,12 @@ export default function Practice({ words, articles, requiredStreak, onChange }) 
 function Streak({ value, required }) {
   const texts = useTexts();
   return (
-    <p className="streak" title={texts.practice.streak(value, required)}>
+    <p
+      className={classes.streak}
+      title={texts.practice.streak(value, required)}
+    >
       {Array.from({ length: required }, (_, i) => (
-        <span key={i} className={i < value ? 'filled' : ''} />
+        <span key={i} className={i < value ? classes.filled : ""} />
       ))}
     </p>
   );

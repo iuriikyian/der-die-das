@@ -81,7 +81,29 @@ export class WordSet {
     Object.assign(word, applyGuess(word, article));
     return word.article === article;
   }
+
+  toJSON() {
+    return JSON.stringify({
+      id: this.id,
+      articles: this.articles,
+      words: this.words,
+    });
+  }
+
+  // Plain-text form of a stored set, in the same format WordSet.parse reads.
+  toText() {
+    return [
+      `meta:id:${this.id}`,
+      `meta:a:${this.articles}`,
+      ...this.words.map((word) => `${word.article} ${word.noun}`),
+    ].join("\n");
+  }
 }
+
+WordSet.fromJSON = function (data) {
+  const d = JSON.parse(data);
+  return new WordSet(d.id, d.articles, d.words);
+};
 
 // Fisher–Yates shuffle into a new array.
 function shuffle(items) {

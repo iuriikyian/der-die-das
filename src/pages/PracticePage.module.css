@@ -1,0 +1,25 @@
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progressBar {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: #8883;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--ok);
+  transition: width 0.3s;
+}
+
+.progressLabel {
+  width: 3em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,15 @@
+.appHeader {
+  text-align: center;
+  display: flex;
+}
+
+.appHeader h1 {
+  flex-grow: 1;
+  color: var(--title-color);
+}
+
+.appHeader button {
+  background: transparent;
+  cursor: pointer;
+  border: none;
+}
