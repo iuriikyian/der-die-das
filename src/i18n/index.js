@@ -1,23 +1,39 @@
-import { createContext, useContext } from 'react';
-import { en } from './en.js';
-import { de } from './de.js';
+import { useState } from "react";
+import { en } from "./en.js";
+import { de } from "./de.js";
 
 // UI languages: code -> name shown in its own language, texts.
-export const LANGUAGES = {
-  en: { name: 'English', texts: en },
-  de: { name: 'Deutsch', texts: de },
+const LANGUAGES = {
+  en: { name: "English", texts: en },
+  de: { name: "Deutsch", texts: de },
 };
 
-export const DEFAULT_LANGUAGE = 'en';
+const LANGUAGES_LIST = Object.entries(LANGUAGES).map(([k, v]) => {
+  return { name: v.name, code: k };
+});
 
-// Texts for `language`, falling back to the default for unknown codes.
-export function textsFor(language) {
-  return (LANGUAGES[language] ?? LANGUAGES[DEFAULT_LANGUAGE]).texts;
+export const DEFAULT_LANGUAGE = "en";
+
+function isKnownLanguageCode(languageCode) {
+  return Object.hasOwn(LANGUAGES, languageCode);
 }
 
-export const TextsContext = createContext(textsFor(DEFAULT_LANGUAGE));
-
-// Texts for the current UI language.
-export function useTexts() {
-  return useContext(TextsContext);
+// internalitazion hook.
+export function useI18n(languageCode = DEFAULT_LANGUAGE) {
+  const [langCode, setLangCode] = useState(
+    isKnownLanguageCode(languageCode) ? languageCode : DEFAULT_LANGUAGE,
+  );
+  const languageData = LANGUAGES[langCode];
+  return {
+    languages: LANGUAGES_LIST,
+    texts: languageData.texts,
+    languageName: languageData.name,
+    language: langCode,
+    selectLanguage: (languageCode) => {
+      const newLanguageCode = isKnownLanguageCode(languageCode)
+        ? languageCode
+        : DEFAULT_LANGUAGE;
+      setLangCode(newLanguageCode);
+    },
+  };
 }

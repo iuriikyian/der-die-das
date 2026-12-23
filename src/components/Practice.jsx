@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { articleColor } from "../articles.js";
 import { applyGuess, isLearned, resetWord } from "../model/learning.js";
-import { useTexts } from "../i18n/index.js";
+import { useI18n } from "../i18n/index.js";
 import RichText from "./RichText.jsx";
 
 import classes from "./Practice.module.css";
+import { useSettings } from "../settings.js";
 
 // Random unlearned word, avoiding the previous one when there's another choice.
 function pickWord(words, requiredStreak, previousId) {
@@ -20,7 +21,8 @@ export default function Practice({
   requiredStreak,
   onChange,
 }) {
-  const texts = useTexts();
+  const { settings } = useSettings();
+  const { texts } = useI18n(settings.language);
   const [currentId, setCurrentId] = useState(() =>
     pickWord(words, requiredStreak),
   );
@@ -129,7 +131,7 @@ export default function Practice({
 
 // Dots showing correct guesses in a row towards `required`.
 function Streak({ value, required }) {
-  const texts = useTexts();
+  const { texts } = useI18n();
   return (
     <p
       className={classes.streak}

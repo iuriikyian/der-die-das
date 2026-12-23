@@ -3,8 +3,8 @@ import Practice from "../components/Practice";
 import { initialWordSets } from "../storage";
 import { useLocalStorage } from "../useLocalStorage";
 import { articlesOf } from "../articles.js";
-import { DEFAULT_SETTINGS, SETTINGS_KEY } from "../settings.js";
-import { textsFor } from "../i18n/index.js";
+import { useSettings } from "../settings.js";
+import { useI18n } from "../i18n/index.js";
 import AppHeader from "../components/AppHeader.jsx";
 import { isLearned } from "../model/learning.js";
 
@@ -13,11 +13,8 @@ import classes from "./PracticePage.module.css";
 export default function PracticePage() {
   const { setId } = useParams();
   const navigate = useNavigate();
-
-  const [storedSettings] = useLocalStorage(SETTINGS_KEY, DEFAULT_SETTINGS);
-  // Stored settings may predate newer options; fill those from the defaults.
-  const settings = { ...DEFAULT_SETTINGS, ...storedSettings };
-  const texts = textsFor(settings.language);
+  const { settings } = useSettings();
+  const { texts } = useI18n(settings.language);
   const [wordSets, setWordSets] = useLocalStorage("de-artikel.sets", () =>
     initialWordSets(texts),
   );
@@ -43,7 +40,7 @@ export default function PracticePage() {
       />
       <div
         className={classes.progress}
-        title={texts.header.progress(learned, total)}
+        title={texts.practice.progress(learned, total)}
       >
         <div className={classes.progressBar}>
           <div

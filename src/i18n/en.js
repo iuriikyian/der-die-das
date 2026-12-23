@@ -10,13 +10,6 @@ export const en = {
     defaultSetName: "Default",
   },
 
-  header: {
-    wordSet: "Word set",
-    editSets: "Edit sets",
-    settings: "Settings",
-    progress: (learned, total) => `${learned} of ${total} learned`,
-  },
-
   practice: {
     noWords: 'This set has no words. Click "Edit sets" to add some.',
     allLearnedIcon: "🎉",
@@ -26,20 +19,7 @@ export const en = {
       `Not "${answer}" — it's **${article}** ${noun}.`,
     next: "Next",
     streak: (value, required) => `${value} of ${required} correct in a row`,
-  },
-
-  setsList: {
-    title: "Word sets",
-    empty: "No word sets yet.",
-    wordCount: (count) => `${count} words`,
-    articlesSeparator: " / ",
-    edit: "Edit",
-    editSet: (name) => `Edit ${name}`,
-    deleteSet: "Delete set",
-    deleteIcon: "×",
-    confirmDelete: (name, count) => `Delete "${name}" and its ${count} words?`,
-    close: "Close",
-    create: "Create word set",
+    progress: (learned, total) => `${learned} of ${total} learned`,
   },
 
   editor: {
@@ -51,8 +31,7 @@ export const en = {
     noWords: "The word set has no words",
     duplicateName: (name) =>
       `A word set "${name}" already exists — change the "meta:id:" line`,
-    cancel: "Cancel",
-    save: "Save",
+    delete: "Delete",
   },
 
   parser: {
@@ -69,8 +48,6 @@ export const en = {
     requiredStreak: "Correct guesses in a row to learn a word",
     requiredStreakInvalid: (min, max) =>
       `Enter a whole number from ${min} to ${max}.`,
-    close: "Close",
-    save: "Save",
     about: "About",
     version: "Version",
     author: "Author",

@@ -1,4 +1,4 @@
-import { useTexts } from "../i18n/index.js";
+import { useI18n } from "../i18n/index.js";
 import {
   BackIcon,
   EditIcon,
@@ -8,6 +8,7 @@ import {
 } from "./Icons.jsx";
 
 import classes from "./AppHeader.module.css";
+import { useSettings } from "../settings.js";
 
 export default function AppHeader({
   onBack,
@@ -16,7 +17,8 @@ export default function AppHeader({
   onSettings,
   onCreate,
 }) {
-  const texts = useTexts();
+  const { settings } = useSettings();
+  const { texts } = useI18n(settings.language);
   return (
     <header className={classes.appHeader}>
       {onBack && (

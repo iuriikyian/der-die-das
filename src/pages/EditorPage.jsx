@@ -1,18 +1,20 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { initialWordSets, setFromWordSet, wordSetToText } from "../storage";
 import { useLocalStorage } from "../useLocalStorage";
-import { useTexts } from "../i18n";
+import { useI18n } from "../i18n";
 import AppHeader from "../components/AppHeader";
 import { useState } from "react";
 import RichText from "../components/RichText";
 import { WordSet } from "../model/WordSet";
 
 import classes from "./EditorPage.module.css";
+import { useSettings } from "../settings";
 
 export default function EditorPage() {
   const { setId } = useParams();
   const navigate = useNavigate();
-  const texts = useTexts();
+  const { settings } = useSettings();
+  const { texts } = useI18n(settings.language);
   const [wordSets, setWordSets] = useLocalStorage("de-artikel.sets", () =>
     initialWordSets(texts),
   );
@@ -86,7 +88,7 @@ export default function EditorPage() {
         {error && <p className={classes.error}>{error}</p>}
         <div class={classes.commands}>
           <button className={classes.deleteBtn} onClick={onDelete}>
-            Delete
+            {texts.editor.delete}
           </button>
         </div>
       </section>

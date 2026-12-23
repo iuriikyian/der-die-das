@@ -1,26 +1,16 @@
 import { useState } from "react";
-import {
-  DEFAULT_SETTINGS,
-  REQUIRED_STREAK_RANGE,
-  SETTINGS_KEY,
-} from "../settings.js";
-import { LANGUAGES, useTexts } from "../i18n/index.js";
+import { REQUIRED_STREAK_RANGE, useSettings } from "../settings.js";
+import { useI18n } from "../i18n/index.js";
 import { version, author, license } from "../../package.json";
 
 import classes from "./SettingsPage.module.css";
-import { useLocalStorage } from "../useLocalStorage.js";
 import AppHeader from "../components/AppHeader.jsx";
 import { useNavigate } from "react-router-dom";
 
 export default function Settings() {
-  const texts = useTexts();
   const navigate = useNavigate();
-  const [storedSettings, setSettings] = useLocalStorage(
-    SETTINGS_KEY,
-    DEFAULT_SETTINGS,
-  );
-  // Stored settings may predate newer options; fill those from the defaults.
-  const settings = { ...DEFAULT_SETTINGS, ...storedSettings };
+  const { settings, setSettings } = useSettings();
+  const { texts, languages, selectLanguage } = useI18n(settings.language);
   const [language, setLanguage] = useState(settings.language);
   const [requiredStreak, setRequiredStreak] = useState(
     String(settings.requiredStreak),
@@ -30,6 +20,10 @@ export default function Settings() {
   const value = Number(requiredStreak);
   const valid = Number.isInteger(value) && value >= min && value <= max;
 
+  function onSetLanguage(languageCode) {
+    setLanguage(languageCode);
+    selectLanguage(languageCode);
+  }
   function onSave() {
     if (!valid) {
       return;
@@ -48,11 +42,11 @@ export default function Settings() {
           <span>{texts.settings.language}</span>
           <select
             value={language}
-            onChange={(e) => setLanguage(e.target.value)}
+            onChange={(e) => onSetLanguage(e.target.value)}
           >
-            {Object.entries(LANGUAGES).map(([code, { name }]) => (
-              <option key={code} value={code}>
-                {name}
+            {languages.map((lang) => (
+              <option key={lang.code} value={lang.code}>
+                {lang.name}
               </option>
             ))}
           </select>

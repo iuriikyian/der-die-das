@@ -7,13 +7,6 @@ export const de = {
     defaultSetName: "Standard",
   },
 
-  header: {
-    wordSet: "Wortset",
-    editSets: "Wortsets bearbeiten",
-    settings: "Einstellungen",
-    progress: (learned, total) => `${learned} von ${total} gelernt`,
-  },
-
   practice: {
     noWords:
       "Dieses Set enthält keine Wörter. Klicke auf „Wortsets bearbeiten“, um welche hinzuzufügen.",
@@ -24,20 +17,7 @@ export const de = {
       `Nicht „${answer}“ – richtig ist **${article}** ${noun}.`,
     next: "Weiter",
     streak: (value, required) => `${value} von ${required} richtig in Folge`,
-  },
-
-  setsList: {
-    title: "Wortsets",
-    empty: "Noch keine Wortsets.",
-    wordCount: (count) => `${count} Wörter`,
-    articlesSeparator: " / ",
-    edit: "Bearbeiten",
-    editSet: (name) => `${name} bearbeiten`,
-    deleteSet: "Set löschen",
-    deleteIcon: "×",
-    confirmDelete: (name, count) => `„${name}“ mit ${count} Wörtern löschen?`,
-    close: "Schließen",
-    create: "Wortset erstellen",
+    progress: (learned, total) => `${learned} von ${total} gelernt`,
   },
 
   editor: {
@@ -49,8 +29,7 @@ export const de = {
     noWords: "Das Wortset enthält keine Wörter",
     duplicateName: (name) =>
       `Ein Wortset „${name}“ gibt es bereits – ändere die Zeile „meta:id:“`,
-    cancel: "Abbrechen",
-    save: "Speichern",
+    delete: "Löschen",
   },
 
   parser: {
@@ -67,8 +46,6 @@ export const de = {
     requiredStreak: "Richtige Antworten in Folge, um ein Wort zu lernen",
     requiredStreakInvalid: (min, max) =>
       `Gib eine ganze Zahl von ${min} bis ${max} ein.`,
-    close: "Schließen",
-    save: "Speichern",
     about: "Über",
     version: "Version",
     author: "Autor",
