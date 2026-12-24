@@ -8,26 +8,29 @@ import WordSetsImportPage, {
   loader as importLoader,
 } from "./pages/WordSetsImportPage";
 
-export const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <MainLayout />,
-    children: [
-      { index: true, element: <WordSetsListPage /> },
-      { path: "settings", element: <SettingsPage /> },
-      { path: "new", element: <EditorPage /> },
-      {
-        path: "import",
-        element: <WordSetsImportPage />,
-        loader: importLoader,
-      },
-      {
-        path: ":setId",
-        children: [
-          { index: true, element: <PracticePage /> },
-          { path: "edit", element: <EditorPage /> },
-        ],
-      },
-    ],
-  },
-]);
+export const router = createBrowserRouter(
+  [
+    {
+      path: "/",
+      element: <MainLayout />,
+      children: [
+        { index: true, element: <WordSetsListPage /> },
+        { path: "settings", element: <SettingsPage /> },
+        { path: "new", element: <EditorPage /> },
+        {
+          path: "import",
+          element: <WordSetsImportPage />,
+          loader: importLoader,
+        },
+        {
+          path: ":setId",
+          children: [
+            { index: true, element: <PracticePage /> },
+            { path: "edit", element: <EditorPage /> },
+          ],
+        },
+      ],
+    },
+  ],
+  { basename: import.meta.env.BASE_URL },
+);

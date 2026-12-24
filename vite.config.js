@@ -4,7 +4,7 @@ import { VitePWA } from "vite-plugin-pwa";
 
 // base: './' makes the built files work from any folder or static host (even file://-adjacent hosting)
 export default defineConfig({
-  base: "./",
+  base: "/der-die-das/",
   plugins: [
     react(),
     VitePWA({
@@ -22,6 +22,8 @@ export default defineConfig({
         theme_color: "#0d78f2",
         background_color: "#f3f8fe",
         display: "standalone",
+        start_url: "/der-die-das/",
+        scope: "/der-die-das/",
         icons: [
           { src: "pwa-64x64.png", sizes: "64x64", type: "image/png" },
           { src: "pwa-192x192.png", sizes: "192x192", type: "image/png" },
