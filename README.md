@@ -7,8 +7,8 @@ Simple React Single Page Application that runs inside browser and keep all data 
 Any set of words can be added as a new words set using plain text. The sample of such text:
 
 ```text
-meta:id:wordset-1
-meta:a:der die das
+id:wordset-1
+
 # Comment
 das Mädchen
 der Junge
