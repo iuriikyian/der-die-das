@@ -1,0 +1,45 @@
+id:de-04-form
+
+die Größe
+das Meter
+das Lineal
+das Messband
+die Länge
+die Höhe
+die Breite
+die Tiefe
+die Stärke
+
+die Form
+der Körper
+der Umfang
+die Kugel
+der Zylinder
+der Würfel
+die Piramide
+das Prisma
+
+die Ebene
+die Figur
+der Kreis
+das Dreieck
+das Quadrat
+die Raute
+
+die Linie
+der Streifen
+die Reihe
+das Niveau
+die Grenze
+der Punkt
+der Radius
+der Durchmesser
+
+die Struktur
+das Ganze
+der Teil
+der Boden
+das Innere
+die Seite
+die Fassade
+die Mitte

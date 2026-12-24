@@ -1,0 +1,44 @@
+id:de-03-meteo
+
+# Jahreszeit
+die Jahreszeit
+der Winter
+der Frühling
+der Sommer
+der Herbst
+das Klima
+das Wetter
+
+# Meteo
+die Temperatur
+der Druck
+das Thermometer
+das Gewitter
+der Donner
+der Blitz
+der Wind
+der Orkan
+das Sonnenlicht
+der Strahl
+die Dunkelheit
+der Regenbogen
+der Sturm
+
+# Niederschäge
+der Regen
+der Tropfen
+der Nebel
+der Tau
+das Eis
+der Schnee
+die Schneeflocke
+
+# Katasrophe
+die Katastrophe
+das Erdbeben
+die Eruption
+der Vulkan
+der Brand
+der Schaden
+die Umwelt
+der Umweltschotz

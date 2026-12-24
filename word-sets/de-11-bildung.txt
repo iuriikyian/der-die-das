@@ -1,0 +1,65 @@
+id:de-11-bildung
+
+die Bildung
+der Unterricht
+die Schule
+das Gymnasium
+das Institut
+die Universität
+
+das Fach
+die Naturwissenschaft
+die Mathematik
+die Chemie
+
+die Klasse
+die Stunde
+die Pause
+die Aufgabe
+der Lehrer
+der Schüler
+die Tafel
+das Lehrmittel
+der Kugelschreiber
+der Bleistift
+das Lineal
+der Radiergummi
+die Karte
+die Ferien
+
+die Wiederholung
+der Wettbewerb
+die Prüfung
+die Note
+das Zeugnis
+das Diplom
+das Abitur
+
+die Sprache
+die Rede
+der Wortschatz
+die Grammatik
+der Stil
+der Buchstabe
+das Alphabet
+der Vokal
+der Konsonannt
+das Wort
+das Idiom
+der Satz
+der Text
+die Frage
+die Wortart
+das Verb
+die Präposition
+die Partikel
+das Perfekt
+das Präsens
+das Präteritum
+das Aktiv
+die Zahl
+der Singular
+das Geschlecht
+das Attribut
+die Kelination
+
