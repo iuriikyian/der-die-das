@@ -7,12 +7,14 @@ import WordSetsListPage from "./pages/WordSetsListPage";
 import WordSetsImportPage, {
   loader as importLoader,
 } from "./pages/WordSetsImportPage";
+import ErrorPage from "./pages/ErrorPage";
 
 export const router = createBrowserRouter(
   [
     {
       path: "/",
       element: <MainLayout />,
+      errorElement: <ErrorPage />,
       children: [
         { index: true, element: <WordSetsListPage /> },
         { path: "settings", element: <SettingsPage /> },

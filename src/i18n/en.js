@@ -8,6 +8,7 @@ export const en = {
     title: "Der-Die-Das",
     noSets: 'No word sets. Click "Edit sets" to create one.',
     defaultSetName: "Default",
+    notFound: (setId) => `Wordset is not found: ${setId}`,
   },
 
   practice: {
@@ -31,6 +32,7 @@ export const en = {
     duplicateName: (name) =>
       `A word set "${name}" already exists — change the "id:" line`,
     delete: "Delete",
+    deleteQuestion: "Delete the words set?",
   },
 
   parser: {
@@ -62,5 +64,10 @@ export const en = {
     title: "Word sets",
     noSetsMessage1: "There are no word sets to use.",
     noSetsMessage2: "Import or create word sets.",
+  },
+  error: {
+    ups: "Ups! Something wrong...",
+    error: "Error:",
+    goHome: "Go to Home",
   },
 };

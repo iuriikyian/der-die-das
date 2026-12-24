@@ -17,7 +17,7 @@ die Butter
 
 Metadata field are required:
 
-- meta:id - name of the wordset
+- id: - name of the wordset
 
 ## TODO:
 
@@ -26,4 +26,4 @@ Metadata field are required:
 - [x] public word sets import logic
 - [x] app logo and icons
 - [x] cleanup word sets management logic
-- [ ] error page
+- [x] error page

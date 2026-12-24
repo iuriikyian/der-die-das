@@ -15,8 +15,11 @@ export default function PracticePage() {
   const { texts } = useI18n(settings.language);
   const [wordSets, setWordSets] = useWordSets();
 
-  // Fall back to the first set if the stored one no longer exists.
-  const activeWordSet = wordSets.find((s) => s.id === setId) ?? wordSets[0];
+  const activeWordSet = wordSets.find((s) => s.id === setId);
+
+  if (!activeWordSet) {
+    throw new Error(texts.app.notFound(setId));
+  }
 
   function updateSet(id, words) {
     setWordSets((wordSets) =>

@@ -22,6 +22,9 @@ export default function EditorPage() {
   let wordSet;
   if (setId) {
     wordSet = wordSets.find((ws) => ws.id === setId);
+    if (!wordSet) {
+      throw new Error(texts.app.notFound(setId));
+    }
   } else if (importValue) {
     wordSet = WordSet.fromJSON(importValue);
   }
@@ -38,7 +41,7 @@ export default function EditorPage() {
     .map((s) => s.id);
 
   function onDelete() {
-    if (confirm("Delete the words set?")) {
+    if (confirm(texts.editor.deleteQuestion)) {
       setWordSets((wordSets) => wordSets.filter((ws) => ws.id !== setId));
       navigate(wordSet ? "../.." : "..");
     }

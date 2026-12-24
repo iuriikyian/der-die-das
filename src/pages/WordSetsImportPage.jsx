@@ -37,7 +37,6 @@ export default function WordSetsImportPage() {
   const [importValue, setImportValue] = useLocalStorage("ddd-import");
 
   async function onLoadWordsSet(fileName) {
-    console.log(fileName);
     const data = await fetchWordSet(fileName);
     const ws = WordSet.fromText(data);
     setImportValue(ws.toJSON());

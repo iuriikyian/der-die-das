@@ -34,15 +34,12 @@ export default function Practice({
 
   const current = words.find((w) => w.id === currentId);
   const isCorrect = answer !== null && answer === current?.article;
-  console.log("Practice");
   function next() {
-    console.log("next");
     setAnswer(null);
     setCurrentId(pickWord(words, requiredStreak, currentId));
   }
 
   function choose(article) {
-    console.log("choose: ", article);
     if (!current || answer) {
       return;
     }
@@ -141,7 +138,6 @@ export default function Practice({
 // Dots showing correct guesses in a row towards `required`.
 function Streak({ value, required }) {
   const { texts } = useI18n();
-  console.log("Streak");
   return (
     <p
       className={classes.streak}

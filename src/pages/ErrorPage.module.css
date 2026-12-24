@@ -1,0 +1,8 @@
+.page,
+.commands {
+  text-align: center;
+}
+
+.error {
+  color: var(--color-error);
+}

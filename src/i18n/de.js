@@ -5,6 +5,7 @@ export const de = {
     noSets:
       "Keine Wortsets. Klicke auf „Wortsets bearbeiten“, um eines anzulegen.",
     defaultSetName: "Standard",
+    notFound: (setId) => `Wortliste nicht gefunden: ${setId}`,
   },
 
   practice: {
@@ -29,6 +30,7 @@ export const de = {
     duplicateName: (name) =>
       `Ein Wortset „${name}“ gibt es bereits – ändere die Zeile „meta:id:“`,
     delete: "Löschen",
+    deleteQuestion: "Wortliste löschen?",
   },
 
   parser: {
@@ -60,5 +62,10 @@ export const de = {
     title: "Wortlisten",
     noSetsMessage1: "Es sind keine Wortlisten vorhanden.",
     noSetsMessage2: "Importiere oder erstelle Wortlisten.",
+  },
+  error: {
+    ups: "Ups! Etwas ist schiefgelaufen ...",
+    error: "Fehler:",
+    goHome: "Zur Startseite",
   },
 };
