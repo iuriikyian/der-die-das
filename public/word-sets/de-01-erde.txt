@@ -1,5 +1,4 @@
-meta:id:wörter-01
-meta:a:der die das
+id:de-01-natur
 
 # Himmel
 der Himmel

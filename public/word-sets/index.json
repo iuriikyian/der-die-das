@@ -1,1 +1,13 @@
-[{ "name": "de-01", "size": 10, "file": "de-01-sample.txt" }]
+[
+  { "name": "de-01-erde.txt", "size": 52, "file": "de-01-erde.txt" },
+  { "name": "de-02-zeit.txt", "size": 52, "file": "de-02-zeit.txt" },
+  { "name": "de-03-meteo.txt", "size": 35, "file": "de-03-meteo.txt" },
+  { "name": "de-04-form.txt", "size": 49, "file": "de-04-form.txt" },
+  { "name": "de-05-haus.txt", "size": 70, "file": "de-05-haus.txt" },
+  { "name": "de-06-kleidung.txt", "size": 40, "file": "de-06-kleidung.txt" },
+  { "name": "de-07-essen.txt", "size": 80, "file": "de-07-essen.txt" },
+  { "name": "de-08-fefuhl.txt", "size": 38, "file": "de-08-fefuhl.txt" },
+  { "name": "de-09-wissen.txt", "size": 45, "file": "de-09-wissen.txt" },
+  { "name": "de-10-welt.txt", "size": 37, "file": "de-10-welt.txt" },
+  { "name": "de-11-bildung.txt", "size": 58, "file": "de-11-bildung.txt" }
+]

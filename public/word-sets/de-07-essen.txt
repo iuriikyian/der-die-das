@@ -1,0 +1,89 @@
+id:de-07-essen
+
+die Mahlzeit
+das Früstück
+das Mittagessen
+der Tee
+das Abendbrot
+der Geschmack
+der Appetit
+die Verdauung
+
+der Nachtisch
+die Suppe
+die Beilage
+der Brei
+die Nudel
+die Bratkartoffeln
+der Kartoffelbrei
+das Spiegelei
+das Kotelett
+das Beafsteak
+das Fleisch
+das Geflügel
+der Fisch
+die Vorspeise
+der Salat
+
+die Würze
+der Senf
+der Essig
+der Pfeffer
+das Salz
+das Gewürz
+das Kraut
+
+das Getränk
+der Kaffee
+der Kakao
+die Milch
+der Saft
+die Limonade
+das Cola
+der Wein
+der Wodka
+der Kognak
+
+die Schokolade
+die Torte
+der Kuchen
+das Gebäck
+der Zuker
+der Honig
+der Kaugummi
+die Marmelade
+
+die Butter
+die Margarine
+der Käse
+der Quark
+die Sahne
+der Hafer
+die Wurst
+die Salami
+das Ei
+das Öl
+das Geschäft
+die Abteilung
+
+das Brot
+die Semmel
+die Pastete
+das Mehl
+der Teig
+
+der Tisch
+der Löffel
+das Tuch
+die Gabel
+das Messer
+der Teller
+das Glas
+die Tasse
+die Schüssel
+die Kasserolle
+die Pfane
+der Topf
+der Flaschenöffner
+der Schöpfer
+der Zubehör

@@ -1,0 +1,78 @@
+id:de-05-haus
+
+das Haus
+das Gebäude
+die Wohnung
+das Stockwerk
+die Etage
+der Hof
+der Zaun
+die Adresse
+die Straße
+der Platz
+
+das Dach
+der Schornstein
+die Wand
+der Boden
+die Decke
+das Fenster
+die Ecke
+die Treppe
+der Fahrstuhl
+die Tür
+die Klingel
+das Schloss
+der Schlüssel
+der Hahn
+das Licht
+der Schalter
+die Klimaanlage
+die Elektizität
+
+das Zimmer
+die Küche
+die Toilette
+der Koridor
+die Wohnfläche
+
+das Möbel
+der Tisch
+der Stuhl
+der Sessel
+das Bett
+das Sofa
+der Schrank
+der Teppich
+der Spiegel
+der Vorhang
+die Gardine
+der Bügel
+
+die Bettwäsche
+das Betttuch
+der Kissenüberzug
+das Kissen
+die Matratze
+die Nettdecke
+
+die Tasche
+der Koffer
+die Kiste
+der Korb
+der Sack
+die Schachtel
+der Eimer
+die Vase
+das Gefäß
+
+das Bügeleisen
+der Staubsuger
+der Fernsehr
+das Gerät
+der Mixer
+die Maschine
+der Herd
+der Besen
+die Steckdose
+die Schere

@@ -1,0 +1,45 @@
+id:de-06-kleidung
+
+der Mantel
+der Anorak
+die Kleidung
+die Jacke
+ser Anzug
+der Rock
+die Weste
+das Hemd
+die Hose
+das Kleid
+die Bluse
+der Rock
+die Wäsche
+der Büstenhalter
+der Slip
+die Unterhose
+die Socke
+der Strumpf
+der Schuh
+der Stiefel
+die Sandalette
+der Schnürsenkel
+die Schuhcreme
+die Bürse
+
+der Hut
+die Mütze
+das Kopftuch
+der Schal
+
+der Ärmel
+der Kragen
+der Knopf
+der Reißverschluss
+der Riemen
+
+die Krawatte
+die Fliege
+der Regenschirm
+das Taschentuch
+die Brille
+die Handtasche
+die Gelbörse

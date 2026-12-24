@@ -1,0 +1,61 @@
+id:de-02-zeit
+meta:a:der die das
+
+# Jahreszeit
+die Jahreszeit
+der Winter
+der Frühling
+der Sommer
+der Herbst
+das Klima
+das Wetter
+
+die Sekunde
+die Minute
+die Stunde
+der Tag
+die Woche
+der Monat
+das Jahr
+die Epoche
+die Jahreszeit
+die Ewigkeit
+das Jahrhundert
+der Kalender
+die Uhr
+der Wecker
+der Augenblick
+die Weile
+
+der Detember
+der Montag
+die Vergagenheit
+die Gegenwart
+die Zukunft
+der Beginn
+die Mitte
+das Ende
+
+der Morgen
+das Morgenrot
+der Sonnenaufgang
+der Vormittag
+der Tag
+der Abend
+die Nacht
+die Dämmerung
+
+der Plan
+die Pause
+der Termin
+die Periode
+die Zeitspanne
+
+das Fest
+die Feіer
+der Feiertag
+das Jubiläuum
+die Ferien
+der Urlaub
+das Wochenende
+der Wochentag

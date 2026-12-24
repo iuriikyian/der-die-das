@@ -7,7 +7,9 @@ import { WordSet } from "../model/WordSet";
 import { useI18n } from "../i18n";
 import { useSettings } from "../storage/settings";
 
-const SERVER_URL = "http://localhost:5173/word-sets";
+// const SERVER_URL = "http://localhost:5173/word-sets";
+const SERVER_URL =
+  "https://raw.githubusercontent.com/iuriikyian/der-die-das/main/public/word-sets/";
 
 export async function loader() {
   const url = `${SERVER_URL}/index.json`;
