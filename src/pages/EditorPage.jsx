@@ -18,12 +18,15 @@ export default function EditorPage() {
   const [importValue, setImportValue] = useLocalStorage("ddd-import");
   const [wordSets, setWordSets] = useWordSets();
   const [error, setError] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   let wordSet;
   if (setId) {
     wordSet = wordSets.find((ws) => ws.id === setId);
     if (!wordSet) {
-      throw new Error(texts.app.notFound(setId));
+      if (!isDeleting) {
+        throw new Error(texts.app.notFound(setId));
+      }
     }
   } else if (importValue) {
     wordSet = WordSet.fromJSON(importValue);
@@ -42,6 +45,7 @@ export default function EditorPage() {
 
   function onDelete() {
     if (confirm(texts.editor.deleteQuestion)) {
+      setIsDeleting(true);
       setWordSets((wordSets) => wordSets.filter((ws) => ws.id !== setId));
       navigate(wordSet ? "../.." : "..");
     }
