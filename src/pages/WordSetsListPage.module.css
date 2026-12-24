@@ -1,3 +1,8 @@
+.content img {
+  display: block;
+  max-width: 200px;
+  margin: var(--items-space) auto;
+}
 .content ul {
   padding-inline-start: 0;
   margin-block-start: 0;
@@ -5,11 +10,37 @@
   list-style-type: none;
 }
 
-.content ul button {
+.content button {
   border-radius: var(--btn-border-radius);
+  cursor: pointer;
+}
+
+.content ul button {
   width: 100%;
   margin: var(--items-space);
   border: solid 1px var(--color-shades-500);
   background: var(--color-shades-500);
   color: var(--color-shades-900);
+}
+
+.message {
+  color: var(--text-color);
+  text-align: center;
+  margin: var(--items-space-2) 0;
+}
+
+.commands {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(items-space-2);
+}
+
+.commands button {
+  /* display: inline-block; */
+  max-width: 200px;
+  width: 200px;
+  margin: var(--items-space) auto;
+  border: solid 1px var(--color-shades-300);
+  background: var(--color-shades-300);
+  color: var(--color-shades-800);
 }

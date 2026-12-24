@@ -18,12 +18,12 @@ die Butter
 Metadata field are required:
 
 - meta:id - name of the wordset
-- meta:a - space separated posiible word articles (for other languages can be specified here)
 
 ## TODO:
 
-- [ ] Progressive Web App configuration
-- [ ] public word sets for import
-- [ ] public word sets import logic
-- [ ] app logo and icons
-- [ ] cleanup word sets management logic
+- [x] Progressive Web App configuration
+- [x] public word sets for import
+- [x] public word sets import logic
+- [x] app logo and icons
+- [x] cleanup word sets management logic
+- [ ] error page

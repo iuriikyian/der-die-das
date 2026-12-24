@@ -9,6 +9,7 @@
   --ok: #16a34a;
   --bad: #dc2626;
   --items-space: 4px;
+  --items-space-2: 8px;
   --btn-border-radius: 6px;
 
   --color-shades-900: #d1e4fa;
@@ -22,6 +23,7 @@
   --color-shades-100: #001833;
 
   --title-color: var(--color-shades-700);
+  --text-color: var(--color-shades-500);
   --btn-color: var(--color-shades-900);
   --btn-bg-color: var(--color-shades-500);
   --btn-bg-danger-color: var(--color-shades-200);

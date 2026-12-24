@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { REQUIRED_STREAK_RANGE, useSettings } from "../settings.js";
+import { REQUIRED_STREAK_RANGE, useSettings } from "../storage/settings.js";
 import { useI18n } from "../i18n/index.js";
 import { version, author, license } from "../../package.json";
 
@@ -9,7 +9,7 @@ import { useNavigate } from "react-router-dom";
 
 export default function Settings() {
   const navigate = useNavigate();
-  const { settings, setSettings } = useSettings();
+  const [settings, setSettings] = useSettings();
   const { texts, languages, selectLanguage } = useI18n(settings.language);
   const [language, setLanguage] = useState(settings.language);
   const [requiredStreak, setRequiredStreak] = useState(

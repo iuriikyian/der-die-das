@@ -1,34 +1,32 @@
 import { useNavigate, useParams } from "react-router-dom";
 import Practice from "../components/Practice";
-import { initialWordSets } from "../storage";
-import { useLocalStorage } from "../useLocalStorage";
-import { articlesOf } from "../articles.js";
-import { useSettings } from "../settings.js";
+import { useSettings } from "../storage/settings.js";
 import { useI18n } from "../i18n/index.js";
 import AppHeader from "../components/AppHeader.jsx";
-import { isLearned } from "../model/learning.js";
 
 import classes from "./PracticePage.module.css";
+import { useWordSets } from "../storage/wordSetStorage.js";
 
 export default function PracticePage() {
   const { setId } = useParams();
   const navigate = useNavigate();
-  const { settings } = useSettings();
+  const [settings] = useSettings();
+
   const { texts } = useI18n(settings.language);
-  const [wordSets, setWordSets] = useLocalStorage("de-artikel.sets", () =>
-    initialWordSets(texts),
-  );
+  const [wordSets, setWordSets] = useWordSets();
 
   // Fall back to the first set if the stored one no longer exists.
   const activeWordSet = wordSets.find((s) => s.id === setId) ?? wordSets[0];
 
-  function updateSet(id, changes) {
-    setWordSets(wordSets.map((s) => (s.id === id ? { ...s, ...changes } : s)));
+  function updateSet(id, words) {
+    setWordSets((wordSets) =>
+      wordSets.map((ws) => (ws.id === id ? ws.clone(words) : ws)),
+    );
   }
 
   const total = activeWordSet?.words.length ?? 0;
   const learned =
-    activeWordSet?.words.filter((w) => isLearned(w, settings.requiredStreak))
+    activeWordSet?.words.filter((w) => w.isLearned(settings.requiredStreak))
       .length ?? 0;
   const percent = total === 0 ? 0 : Math.round((learned / total) * 100);
 
@@ -53,9 +51,9 @@ export default function PracticePage() {
       <Practice
         key={activeWordSet.id}
         words={activeWordSet.words}
-        articles={articlesOf(activeWordSet)}
+        articles={activeWordSet.getArticles()}
         requiredStreak={settings.requiredStreak}
-        onChange={(words) => updateSet(activeWordSet.id, { words })}
+        onChange={(words) => updateSet(activeWordSet.id, words)}
       />
     </>
   );

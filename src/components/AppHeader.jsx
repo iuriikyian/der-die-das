@@ -6,9 +6,10 @@ import {
   SaveIcon,
   SettingsIcon,
 } from "./Icons.jsx";
+import logo from "../assets/logo.png";
 
 import classes from "./AppHeader.module.css";
-import { useSettings } from "../settings.js";
+import { useSettings } from "../storage/settings.js";
 
 export default function AppHeader({
   onBack,
@@ -17,7 +18,7 @@ export default function AppHeader({
   onSettings,
   onCreate,
 }) {
-  const { settings } = useSettings();
+  const [settings] = useSettings();
   const { texts } = useI18n(settings.language);
   return (
     <header className={classes.appHeader}>
@@ -31,7 +32,10 @@ export default function AppHeader({
           <PlusIcon />
         </button>
       )}
-      <h1 className="title">{texts.app.title}</h1>
+      <h1 className="title">
+        <img className={classes.logo} src={logo} />
+        {texts.app.title}
+      </h1>
       {onEdit && (
         <button onClick={onEdit}>
           <EditIcon />

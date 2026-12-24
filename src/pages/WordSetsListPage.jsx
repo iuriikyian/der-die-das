@@ -1,19 +1,17 @@
 import { useNavigate } from "react-router-dom";
-import { initialWordSets } from "../storage";
-import { useLocalStorage } from "../useLocalStorage";
-import { useSettings } from "../settings";
-import { useI18n } from "../i18n";
 import AppHeader from "../components/AppHeader";
+import logoImage from "../assets/logo.png";
 
 import classes from "./WordSetsListPage.module.css";
+import { useWordSets } from "../storage/wordSetStorage";
+import { useI18n } from "../i18n";
+import { useSettings } from "../storage/settings";
 
 export default function WordSetsListPage() {
-  const navigate = useNavigate();
-  const { settings } = useSettings();
+  const [settings] = useSettings();
   const { texts } = useI18n(settings.language);
-  const [wordSets] = useLocalStorage("de-artikel.sets", () =>
-    initialWordSets(texts),
-  );
+  const navigate = useNavigate();
+  const [wordSets] = useWordSets();
 
   return (
     <>
@@ -22,17 +20,47 @@ export default function WordSetsListPage() {
         onSettings={() => navigate("settings")}
       />
       <main className={classes.content}>
-        <ul>
-          {wordSets.map((wordsSet) => {
-            return (
-              <li key={wordsSet.id}>
-                <button onClick={() => navigate(wordsSet.id)}>
-                  {wordsSet.name}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        {wordSets.length == 0 && (
+          <>
+            <img src={logoImage} />
+            <div className={classes.message}>
+              <div>{texts.lists.noSetsMessage1}</div>
+              <div>{texts.lists.noSetsMessage2}</div>
+            </div>
+            <div className={classes.commands}>
+              <button onClick={() => navigate("new")}>
+                {texts.lists.createNew}
+              </button>
+              <button onClick={() => navigate("import")}>
+                {texts.lists.import}
+              </button>
+            </div>
+          </>
+        )}
+        {wordSets.length > 0 && (
+          <>
+            <div className={classes.message}>{texts.lists.title}</div>
+            <ul>
+              {wordSets.map((wordsSet) => {
+                return (
+                  <li key={wordsSet.id}>
+                    <button onClick={() => navigate(wordsSet.id)}>
+                      {texts.import.buttonLabel(
+                        wordsSet.id,
+                        wordsSet.words.length,
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className={classes.commands}>
+              <button onClick={() => navigate("import")}>
+                {texts.lists.import}
+              </button>
+            </div>
+          </>
+        )}
       </main>
     </>
   );

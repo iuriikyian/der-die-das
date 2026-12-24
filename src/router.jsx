@@ -4,6 +4,9 @@ import MainLayout from "./layouts/MainLayout";
 import SettingsPage from "./pages/SettingsPage";
 import EditorPage from "./pages/EditorPage";
 import WordSetsListPage from "./pages/WordSetsListPage";
+import WordSetsImportPage, {
+  loader as importLoader,
+} from "./pages/WordSetsImportPage";
 
 export const router = createBrowserRouter([
   {
@@ -13,6 +16,11 @@ export const router = createBrowserRouter([
       { index: true, element: <WordSetsListPage /> },
       { path: "settings", element: <SettingsPage /> },
       { path: "new", element: <EditorPage /> },
+      {
+        path: "import",
+        element: <WordSetsImportPage />,
+        loader: importLoader,
+      },
       {
         path: ":setId",
         children: [

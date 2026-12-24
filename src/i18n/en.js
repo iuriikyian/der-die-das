@@ -25,19 +25,17 @@ export const en = {
   editor: {
     newTitle: "New word set",
     editTitle: (name) => `Edit "${name}"`,
-    hint: "Paste a word set: `meta:id:` line with the set name, `meta:a:` line with the allowed articles, then one `article noun` per line. Lines starting with `#` are comments.",
-    placeholder:
-      "meta:id:my-wordset\nmeta:a:der die das\ndas Mädchen\nder Junge\ndie Butter",
+    hint: "Paste a word set: `id:` line with the set name, then one `article noun` per line. Lines starting with `#` are comments.",
+    placeholder: "id:my-wordset\ndas Mädchen\nder Junge\ndie Butter",
     noWords: "The word set has no words",
     duplicateName: (name) =>
-      `A word set "${name}" already exists — change the "meta:id:" line`,
+      `A word set "${name}" already exists — change the "id:" line`,
     delete: "Delete",
   },
 
   parser: {
     badLine: (lineNumber, line) =>
       `Line ${lineNumber}: expected "<article> <noun>", got "${line}"`,
-    missingArticles: 'Missing "meta:a:" line with the allowed articles',
     unknownArticle: (lineNumber, article, articles) =>
       `Line ${lineNumber}: unknown article "${article}", expected one of ${articles.join(", ")}`,
   },
@@ -52,5 +50,17 @@ export const en = {
     version: "Version",
     author: "Author",
     license: "License",
+  },
+  import: {
+    message: "Available word sets",
+    buttonLabel: (name, count) =>
+      `${name} (${count} ${count === 1 ? "word" : "words"})`,
+  },
+  lists: {
+    createNew: "Create new",
+    import: "Import existing",
+    title: "Word sets",
+    noSetsMessage1: "There are no word sets to use.",
+    noSetsMessage2: "Import or create word sets.",
   },
 };

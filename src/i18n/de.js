@@ -23,9 +23,8 @@ export const de = {
   editor: {
     newTitle: "Neues Wortset",
     editTitle: (name) => `„${name}“ bearbeiten`,
-    hint: "Füge ein Wortset ein: eine Zeile `meta:id:` mit dem Namen des Sets, eine Zeile `meta:a:` mit den erlaubten Artikeln, dann pro Zeile `Artikel Nomen`. Zeilen, die mit `#` beginnen, sind Kommentare.",
-    placeholder:
-      "meta:id:mein-wortset\nmeta:a:der die das\ndas Mädchen\nder Junge\ndie Butter",
+    hint: "Füge ein Wortset ein: eine Zeile `id:` mit dem Namen des Sets, dann pro Zeile `Artikel Nomen`. Zeilen, die mit `#` beginnen, sind Kommentare.",
+    placeholder: "id:mein-wortset\ndas Mädchen\nder Junge\ndie Butter",
     noWords: "Das Wortset enthält keine Wörter",
     duplicateName: (name) =>
       `Ein Wortset „${name}“ gibt es bereits – ändere die Zeile „meta:id:“`,
@@ -35,7 +34,6 @@ export const de = {
   parser: {
     badLine: (lineNumber, line) =>
       `Zeile ${lineNumber}: „<Artikel> <Nomen>“ erwartet, gefunden: „${line}“`,
-    missingArticles: "Die Zeile „meta:a:“ mit den erlaubten Artikeln fehlt",
     unknownArticle: (lineNumber, article, articles) =>
       `Zeile ${lineNumber}: unbekannter Artikel „${article}“, erwartet: ${articles.join(", ")}`,
   },
@@ -50,5 +48,17 @@ export const de = {
     version: "Version",
     author: "Autor",
     license: "Lizenz",
+  },
+  import: {
+    message: "Verfügbare Wortlisten",
+    buttonLabel: (name, count) =>
+      `${name} (${count} ${count === 1 ? "Wort" : "Wörter"})`,
+  },
+  lists: {
+    createNew: "Neu erstellen",
+    import: "Vorhandene importieren",
+    title: "Wortlisten",
+    noSetsMessage1: "Es sind keine Wortlisten vorhanden.",
+    noSetsMessage2: "Importiere oder erstelle Wortlisten.",
   },
 };

@@ -1,8 +1,9 @@
-import { DEFAULT_REQUIRED_STREAK } from "./model/learning.js";
-import { DEFAULT_LANGUAGE } from "./i18n/index.js";
+import { DEFAULT_LANGUAGE } from "../i18n/index.js";
 import { useLocalStorage } from "./useLocalStorage.js";
 
-export const SETTINGS_KEY = "de-artikel.settings";
+export const SETTINGS_KEY = "ddd-settings";
+
+const DEFAULT_REQUIRED_STREAK = 3;
 
 export const DEFAULT_SETTINGS = {
   language: DEFAULT_LANGUAGE,
@@ -18,8 +19,5 @@ export function useSettings() {
   );
   // Stored settings may predate newer options; fill those from the defaults.
   const settings = { ...DEFAULT_SETTINGS, ...storedSettings };
-  return {
-    settings,
-    setSettings,
-  };
+  return [settings, setSettings];
 }

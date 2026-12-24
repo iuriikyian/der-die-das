@@ -1,15 +1,19 @@
 import { useEffect, useState } from "react";
-import { articleColor } from "../articles.js";
-import { applyGuess, isLearned, resetWord } from "../model/learning.js";
 import { useI18n } from "../i18n/index.js";
 import RichText from "./RichText.jsx";
 
 import classes from "./Practice.module.css";
-import { useSettings } from "../settings.js";
+import { useSettings } from "../storage/settings.js";
+
+// Color class for an article, by its position in the set's article list.
+export function articleColor(articles, article) {
+  const index = articles.indexOf(article);
+  return index < 0 ? "" : `c${index % 4}`;
+}
 
 // Random unlearned word, avoiding the previous one when there's another choice.
 function pickWord(words, requiredStreak, previousId) {
-  const pool = words.filter((w) => !isLearned(w, requiredStreak));
+  const pool = words.filter((w) => !w.isLearned(requiredStreak));
   const others = pool.filter((w) => w.id !== previousId);
   const candidates = others.length > 0 ? others : pool;
   return candidates[Math.floor(Math.random() * candidates.length)]?.id ?? null;
@@ -21,7 +25,7 @@ export default function Practice({
   requiredStreak,
   onChange,
 }) {
-  const { settings } = useSettings();
+  const [settings] = useSettings();
   const { texts } = useI18n(settings.language);
   const [currentId, setCurrentId] = useState(() =>
     pickWord(words, requiredStreak),
@@ -30,39 +34,44 @@ export default function Practice({
 
   const current = words.find((w) => w.id === currentId);
   const isCorrect = answer !== null && answer === current?.article;
-
+  console.log("Practice");
   function next() {
+    console.log("next");
     setAnswer(null);
     setCurrentId(pickWord(words, requiredStreak, currentId));
   }
 
   function choose(article) {
+    console.log("choose: ", article);
     if (!current || answer) {
       return;
     }
     setAnswer(article);
     onChange(
       words.map((word) =>
-        word.id === current.id ? applyGuess(word, article) : word,
+        word.id === current.id ? word.applyGuess(article) : word,
       ),
     );
   }
 
   // Correct answers move on automatically; wrong ones wait for "Next".
   useEffect(() => {
-    if (!isCorrect) return;
+    if (!isCorrect) {
+      return;
+    }
     const timer = setTimeout(next, 800);
     return () => clearTimeout(timer);
   });
 
   // Words were added while nothing was left to practice.
   useEffect(() => {
-    if (!current && words.some((w) => !isLearned(w, requiredStreak)))
+    if (!current && words.some((w) => !w.isLearned(requiredStreak))) {
       setCurrentId(pickWord(words, requiredStreak));
+    }
   }, [current, words, requiredStreak]);
 
   function resetProgress() {
-    onChange(words.map(resetWord));
+    onChange(words.map((word) => word.clone(true)));
     setAnswer(null);
     setCurrentId(null);
   }
@@ -77,7 +86,7 @@ export default function Practice({
         ) : !current ? (
           <div className={classes.card}>
             <p className={classes.cardWord}>{texts.practice.allLearnedIcon}</p>
-            <p>{texts.practice.allLearned}</p>
+            <p className={classes.message}>{texts.practice.allLearned}</p>
             <button onClick={resetProgress}>{texts.practice.startOver}</button>
           </div>
         ) : (
@@ -132,6 +141,7 @@ export default function Practice({
 // Dots showing correct guesses in a row towards `required`.
 function Streak({ value, required }) {
   const { texts } = useI18n();
+  console.log("Streak");
   return (
     <p
       className={classes.streak}

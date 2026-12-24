@@ -1,0 +1,22 @@
+.content ul {
+  padding-inline-start: 0;
+  margin-block-start: 0;
+  margin: var(--items-space);
+  list-style-type: none;
+}
+
+.content button {
+  border-radius: var(--btn-border-radius);
+  margin: var(--items-space);
+  border: solid 1px var(--color-shades-500);
+  background: var(--color-shades-500);
+  color: var(--color-shades-900);
+  cursor: pointer;
+  width: 100%;
+}
+
+.message {
+  color: var(--text-color);
+  text-align: center;
+  margin: var(--items-space-2) 0;
+}

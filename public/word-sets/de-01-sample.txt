@@ -1,5 +1,4 @@
-meta:id:wordset-1
-meta:a:der die das
+id:de-01-sample
 # Wörte
 das Mädchen
 der Junge
