@@ -4,7 +4,7 @@ der Mantel
 der Anorak
 die Kleidung
 die Jacke
-ser Anzug
+der Anzug
 der Rock
 die Weste
 das Hemd
